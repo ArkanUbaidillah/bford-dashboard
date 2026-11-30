@@ -36,4 +36,10 @@ with c2:
         fig = C.v13_zone_map(fd, "orders", branch=b)
         fig.update_layout(height=320)
         st.plotly_chart(fig, config=ui.PLOTLY_CONFIG, key="fig-dtmap", width="stretch")
+        dv = done[done["service_type"].eq("Delivery")]
+        z = dv.groupby("zone_id").size().rename("n").to_frame().merge(
+            fd.zones.set_index("zone_id")[["zone_label"]], left_index=True, right_index=True).sort_values("n", ascending=False)
+        if len(z):
+            st.markdown(f'<p class="card-insight"><b>Zona tersibuk:</b> {z.zone_label.iloc[0]} '
+                        f'({int(z.n.iloc[0])} pesanan delivery).</p>', unsafe_allow_html=True)
 st.page_link(P["Ringkasan"], label="← Kembali ke Ringkasan")

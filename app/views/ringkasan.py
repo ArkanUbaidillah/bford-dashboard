@@ -1,3 +1,4 @@
+import html
 import streamlit as st
 
 import ui
@@ -28,6 +29,8 @@ with c1:
 with c2:
     with st.container(key="hero-sum"):
         lost = fd.orders["lost_sales"].sum()
+        sold = fd.items[fd.items["status"].eq("Selesai")]
+        top = sold.groupby("menu_name")["qty"].sum().sort_values(ascending=False).head(1)
         st.markdown(
             f'<p class="hero-label">Burger terjual</p>'
             f'<div class="hero-num">{C.num(k["burgers_sold"])}<small>porsi</small></div>'
@@ -35,7 +38,9 @@ with c2:
             f'<div class="hero-item"><span class="ic" aria-hidden="true">!</span><div><b>{C.rp(lost)}</b>'
             f'<small>penjualan hilang karena patty habis ({k["cancel_stockout"]} pesanan batal)</small></div></div>'
             f'<div class="hero-item"><span class="ic" aria-hidden="true">%</span><div><b>{C.num(done["channel"].isin(M.ONLINE).mean() * 100, 1)}%</b>'
-            f'<small>porsi pesanan dari kanal online</small></div></div>',
+            f'<small>porsi pesanan dari kanal online</small></div></div>'
+            + (f'<div class="hero-item"><span class="ic" aria-hidden="true">★</span><div><b>{html.escape(top.index[0])}</b>'
+               f'<small>menu terlaris ({C.num(top.iloc[0])} porsi)</small></div></div>' if len(top) else ""),
             unsafe_allow_html=True)
 
 ui.compact_cards(fd, k, ["avg_prep", "waste_pct", "ontime_delivery_pct", "delivery_rating"])
@@ -52,7 +57,7 @@ with c2:
         b = st.selectbox("Cabang peta", opts, format_func=lambda x: BRANCH_SHORT[x], key="map_sum_branch",
                          label_visibility="collapsed")
         fig = C.v13_zone_map(fd, "orders", branch=b)
-        fig.update_layout(height=330)
+        fig.update_layout(height=470)
         st.plotly_chart(fig, config=ui.PLOTLY_CONFIG, key="fig-mapsum", width="stretch")
         st.page_link(P["Delivery & Kanal Online"], label="Analisis delivery lengkap →")
 

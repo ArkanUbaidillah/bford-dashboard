@@ -102,7 +102,7 @@ h1,h2,h3,h4,.kpi-value,.hero-num,.card-title,.page-title{font-family:'Outfit','D
 
 /* ---- hero ---- */
 .hero-label{font-size:.9rem; color:var(--muted); margin:0;}
-.hero-num{font-size:3.6rem; font-weight:700; line-height:1; letter-spacing:-.03em; color:var(--text); margin:.3rem 0 .2rem;}
+.hero-num{font-size:2.9rem; font-weight:700; line-height:1; letter-spacing:-.03em; color:var(--text); margin:.3rem 0 .2rem;}
 .hero-num small{font-size:1.2rem; color:var(--primary); font-weight:600; margin-left:6px;}
 .hero-sub{color:var(--primary); font-weight:600; font-size:.92rem; margin:0 0 .6rem;}
 .hero-item{display:flex; gap:12px; align-items:center; border-top:1px solid #CFE4D4; padding:12px 0;}
@@ -201,3 +201,7 @@ summary:focus-visible, [data-baseweb="select"]:focus-within{
 [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:last-child > [class*="st-key-dark-"],
 [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"]:last-child > [class*="st-key-hero-"]{height:100%;}
 .st-key-card-filter [data-testid="stButtonGroup"] div:has(> button){flex-wrap:wrap; row-gap:6px;}
+
+/* atribusi peta dibuat ringkas agar tidak menutupi heksagon */
+.js-plotly-plot .maplibregl-ctrl-attrib{background:rgba(16,21,18,.72) !important; font-size:9px !important; padding:1px 6px !important;}
+.js-plotly-plot .maplibregl-ctrl-attrib, .js-plotly-plot .maplibregl-ctrl-attrib a{color:#B9C4BC !important;}
